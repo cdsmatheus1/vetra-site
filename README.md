@@ -15,6 +15,24 @@ Site estático (HTML/CSS/JS puro, sem dependências) para a Vetra Services, Orla
 | `src/*.src.html` + `build.py` | Fonte das páginas; edite aqui e rode `python3 build.py` |
 | `ANALISE.md` | Engenharia reversa de mrelectric.com e jcpower.pro |
 
+## Estrutura e SEO
+Rode `python3 build.py` depois de qualquer mudança em `src/`, `assets/i18n.js` ou `src/pages.py`.
+O build gera (não edite esses arquivos à mão):
+
+| Página | Origem |
+|---|---|
+| `index.html`, `quote.html` (inglês) | `src/index.src.html`, `src/quote.src.html` |
+| `pt/`, `es/` (português e espanhol) | as mesmas fontes, traduzidas pelo dicionário de `assets/i18n.js` |
+| `services/<serviço>/` (7 páginas) | `src/pages.py` |
+| `service-areas/` | `src/pages.py` (lista `AREAS`) |
+| `404.html`, `sitemap.xml` | gerados automaticamente |
+
+Para mudar um texto traduzido, edite `assets/i18n.js` (texto em inglês à esquerda, tradução à direita).
+Se o build avisar "texts without a translation", acrescente esses textos ao dicionário.
+
+Cada página tem título e descrição próprios, `canonical`, versões de idioma (`hreflang`),
+dados estruturados (Electrician, Service, FAQPage, BreadcrumbList) e imagem de compartilhamento (`assets/og-image.jpg`).
+
 ## Leads
 O formulário envia para **vetraservices25@gmail.com** via [FormSubmit](https://formsubmit.co) (grátis, sem servidor).
 No **primeiro envio** chega um e-mail "Activate Form" — clique uma vez e pronto. Se o envio falhar,

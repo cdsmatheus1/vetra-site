@@ -7,6 +7,12 @@
   <meta name="description" content="Get a free, itemized estimate for electrical, new construction, CCTV or smart home work in Orlando, FL. Reply within 24 hours. Call (689) 248-7410.">
   <meta name="theme-color" content="#4364af">
   <link rel="canonical" href="https://www.vetraservices.tech/quote.html">
+  <link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/quote.html">
+  <link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/quote.html">
+  <link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/quote.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/quote.html">
+  <meta property="og:url" content="https://www.vetraservices.tech/quote.html">
+  <meta property="og:locale" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,14 +80,14 @@ fbq('init','1680957116949878');fbq('track','PageView');
     <div class="tb-right">
       <span class="tb-hide">Mon to Sat · 7am to 7pm</span>
       <a class="tb-hide" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>(689) 248-7410</a>
-      <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+      <nav class="lang-switch" aria-label="Language"><a href="/quote.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/quote.html" hreflang="pt" lang="pt">PT</a><a href="/es/quote.html" hreflang="es" lang="es">ES</a></nav>
     </div>
   </div>
 </div>
 
 <header class="header lp-header" id="header">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="Vetra Services home page"><img src="assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
+    <a class="brand" href="./" aria-label="Vetra Services home page"><img src="assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
     <div class="header-cta">
       <a class="phone-pill" href="tel:+16892487410">
         <span class="ic"><svg><use href="#i-phone"/></svg></span>
@@ -162,17 +168,17 @@ fbq('init','1680957116949878');fbq('track','PageView');
             <div class="field"><label for="city">City or ZIP <span class="req">*</span></label><input id="city" name="city" autocomplete="postal-code" placeholder="e.g. Windermere or 32836" required><span class="err">Please enter your city or ZIP.</span></div>
             <div class="field"><label for="timeline">Timeline <span class="req">*</span></label>
               <select id="timeline" name="timeline" required>
-                <option value="">Select…</option><option>Urgent / ASAP</option><option>Within 2 weeks</option><option>Within 1 to 3 months</option><option>Planning / budgeting</option>
+                <option value="">Select…</option><option value="Urgent / ASAP">Urgent / ASAP</option><option value="Within 2 weeks">Within 2 weeks</option><option value="Within 1 to 3 months">Within 1 to 3 months</option><option value="Planning / budgeting">Planning / budgeting</option>
               </select><span class="err">Please choose a timeline.</span></div>
           </div>
           <div class="row-2">
             <div class="field"><label for="property">Property type</label>
               <select id="property" name="property">
-                <option value="">Select…</option><option>Single family home</option><option>Townhome / condo</option><option>New construction (lot / plans)</option><option>Commercial space</option><option>Multifamily / rental</option>
+                <option value="">Select…</option><option value="Single family home">Single family home</option><option value="Townhome / condo">Townhome / condo</option><option value="New construction (lot / plans)">New construction (lot / plans)</option><option value="Commercial space">Commercial space</option><option value="Multifamily / rental">Multifamily / rental</option>
               </select></div>
             <div class="field"><label for="budget">Estimated budget</label>
               <select id="budget" name="budget">
-                <option value="">Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000+</option>
+                <option value="">Not sure yet</option><option value="Under $1,000">Under $1,000</option><option value="$1,000 to $5,000">$1,000 to $5,000</option><option value="$5,000 to $15,000">$5,000 to $15,000</option><option value="$15,000 to $50,000">$15,000 to $50,000</option><option value="$50,000+">$50,000+</option>
               </select></div>
           </div>
           <div class="field"><label for="details">Project details</label><textarea id="details" name="details" placeholder="e.g. 3,200 sq ft new build in Lake Nona, need rough in, trim out and 8 cameras. Plans ready."></textarea></div>
@@ -189,7 +195,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
           </div>
           <div class="field"><label for="company">Company <small style="font-weight:500;color:var(--muted)">(builders &amp; businesses)</small></label><input id="company" name="company" autocomplete="organization"></div>
           <div class="field"><label for="contact_pref">Best way to reach you</label>
-            <select id="contact_pref" name="contact_pref"><option>Phone call</option><option>Text message</option><option>WhatsApp</option><option>Email</option></select></div>
+            <select id="contact_pref" name="contact_pref"><option value="Phone call">Phone call</option><option value="Text message">Text message</option><option value="WhatsApp">WhatsApp</option><option value="Email">Email</option></select></div>
           <label class="consent"><input type="checkbox" name="consent" id="consent" value="yes" required> <span>I agree to be contacted by Vetra Services about my request by phone, text or email. We never send spam.</span></label>
           <p class="form-error" data-err="4">Please accept to be contacted so we can send your estimate.</p>
         </fieldset>
@@ -212,7 +218,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
           <a class="btn btn-blue" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>(689) 248-7410</a>
           <a class="btn btn-ghost" id="successWa" href="https://wa.me/16892487410" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
-        <p style="margin-top:22px"><a href="index.html" style="color:var(--blue);font-weight:700">← Back to website</a></p>
+        <p style="margin-top:22px"><a href="./" style="color:var(--blue);font-weight:700">← Back to website</a></p>
       </div>
     </div>
   </div>

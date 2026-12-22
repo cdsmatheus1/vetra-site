@@ -499,3 +499,52 @@ a[href^="tel:"], .phone-pill, .nav a, .header-cta .btn, .lang-switch { white-spa
   .header .phone-pill > div { display: none; }
   .nav a { padding: .55rem .7rem; font-size: .92rem; }
 }
+
+/* ---------- Language switch as links (one page per language) ---------- */
+.lang-switch a { padding: .28rem .6rem; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .05em; line-height: 1.2; color: #c9d2e3; transition: background .2s, color .2s; }
+.lang-switch a:hover { color: #fff; }
+.lang-switch a[aria-current="true"] { background: var(--lime); color: var(--navy); }
+@media (max-width: 640px) { .lang-switch a { padding: .3rem .55rem; } }
+
+/* ---------- Service & area pages ---------- */
+.crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.crumbs a { color: var(--blue); font-weight: 600; }
+.crumbs span[aria-hidden] { opacity: .5; }
+.page-hero { padding: clamp(32px, 5vw, 64px) 0 clamp(40px, 6vw, 80px); position: relative; overflow: hidden; }
+.page-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 380px at 90% 0%, rgba(67, 100, 175, .10), transparent 70%), radial-gradient(500px 320px at 0% 100%, rgba(215, 223, 33, .16), transparent 70%); pointer-events: none; }
+.page-hero .grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+.page-hero .grid > * { min-width: 0; }
+.page-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-bottom: 18px; }
+.page-hero .lead { font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: var(--muted); margin-bottom: 26px; max-width: 600px; }
+.page-hero .hero-actions { margin-bottom: 0; }
+.hero-photo { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3.4; background: var(--blue-50); max-width: 100%; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-art { border-radius: 28px; aspect-ratio: 4 / 3.4; max-width: 100%; background: radial-gradient(500px 360px at 80% 10%, rgba(215, 223, 33, .25), transparent 60%), linear-gradient(155deg, var(--blue), var(--blue-700)); display: grid; place-items: center; box-shadow: var(--shadow-lg); }
+.hero-art svg { width: 38%; height: auto; color: var(--lime); }
+.prose { max-width: 780px; }
+.prose h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 0; }
+.prose p { color: var(--ink); font-size: 1.05rem; }
+.checklist { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+.checklist li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+.checklist li svg { width: 22px; height: 22px; flex: none; color: var(--blue); margin-top: 2px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.two-col > * { min-width: 0; }
+.info-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.info-card h3 { font-size: 1.25rem; }
+.related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.related a { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-weight: 700; color: var(--navy); transition: border-color .2s, transform .2s; }
+.related a:hover { border-color: var(--blue); transform: translateY(-2px); }
+.related a .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; flex: none; }
+.related a .ic svg { width: 22px; height: 22px; }
+.city-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.city { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: #fff; }
+.city h3 { font-size: 1.15rem; display: flex; gap: 8px; align-items: center; }
+.city h3 svg { width: 18px; height: 18px; color: var(--blue); }
+.city p { color: var(--muted); font-size: .95rem; margin: 0; }
+@media (max-width: 900px) {
+  .page-hero .grid, .two-col { grid-template-columns: 1fr; }
+  .related, .city-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .related, .city-grid { grid-template-columns: 1fr; }
+}

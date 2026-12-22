@@ -1,5 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.vetraservices.tech/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.vetraservices.tech/quote.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.vetraservices.tech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/quote.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/quote.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/pt/quote.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/quote.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/es/quote.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vetraservices.tech/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.vetraservices.tech/pt/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.vetraservices.tech/es/quote.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.vetraservices.tech/quote.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/electrical-panel-upgrade/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/security-camera-installation/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/home-automation/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/ev-charger-installation/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/new-construction-electrician/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/commercial-electrician/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/services/handyman-services/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vetraservices.tech/service-areas/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

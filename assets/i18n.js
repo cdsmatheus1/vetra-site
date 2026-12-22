@@ -278,6 +278,7 @@
       'Request a free estimate': 'Peça um orçamento grátis',
       '4 quick steps · takes about 60 seconds': '4 passos rápidos · cerca de 60 segundos',
       'Step {n} of {total}': 'Passo {n} de {total}',
+      'Step 1 of 4': 'Passo 1 de 4',
       'Who are you?': 'Quem é você?',
       'Who is this project for?': 'Para quem é este projeto?',
       'Homeowner': 'Proprietário',
@@ -354,6 +355,17 @@
       'Preview mode: on the live site this request is emailed to vetraservices25@gmail.com.': 'Modo de prévia: no site publicado, este pedido é enviado para vetraservices25@gmail.com.',
       "Hi Vetra, I'd like an estimate.": 'Olá, Vetra! Gostaria de um orçamento.',
       'SEND_ERROR': 'Não conseguimos enviar o formulário agora. Envie com um toque pelo {wa}, por {mail} ou ligue para {tel}.',
+      'Licensed electrician in Orlando, FL for panel upgrades, new construction, EV chargers, security cameras and smart homes. Free estimate in 24h: (689) 248-7410.': 'Eletricista em Orlando, FL: troca de painel, obras novas, carregador de carro elétrico, câmeras de segurança e automação. Orçamento grátis em 24h: (689) 248-7410.',
+      'Get a free, itemized estimate for electrical, new construction, CCTV or smart home work in Orlando, FL. Reply within 24 hours. Call (689) 248-7410.': 'Peça um orçamento grátis e detalhado para elétrica, obras novas, CFTV ou automação em Orlando, FL. Resposta em até 24 horas. Ligue (689) 248-7410.',
+      'Vetra Services | Electrical, CCTV & Smart Home in Orlando': 'Vetra Services | Elétrica, CFTV e Automação em Orlando',
+      'Electrical, security cameras and home automation for luxury homes, builders and house flippers in Orlando, FL.': 'Elétrica, câmeras de segurança e automação para casas de luxo, construtoras e investidores de house flipping em Orlando, FL.',
+      'Learn more': 'Saiba mais',
+      'See all service areas': 'Ver todas as áreas atendidas',
+      'Panel upgrades': 'Troca de painel',
+      'Security cameras': 'Câmeras de segurança',
+      'Home automation': 'Automação residencial',
+      'EV chargers and generators': 'Carregadores e geradores',
+      'Handyman services': 'Pequenos reparos (handyman)',
       'email': 'email'
     },
 
@@ -614,6 +626,7 @@
       'Request a free estimate': 'Pida un presupuesto gratis',
       '4 quick steps · takes about 60 seconds': '4 pasos rápidos · unos 60 segundos',
       'Step {n} of {total}': 'Paso {n} de {total}',
+      'Step 1 of 4': 'Paso 1 de 4',
       'Who are you?': '¿Quién es usted?',
       'Who is this project for?': '¿Para quién es este proyecto?',
       'Homeowner': 'Propietario',
@@ -688,17 +701,26 @@
       'Preview mode: on the live site this request is emailed to vetraservices25@gmail.com.': 'Modo de vista previa: en el sitio publicado, esta solicitud se envía a vetraservices25@gmail.com.',
       "Hi Vetra, I'd like an estimate.": '¡Hola, Vetra! Quisiera un presupuesto.',
       'SEND_ERROR': 'No pudimos enviar el formulario en este momento. Envíelo con un toque por {wa}, por {mail} o llame al {tel}.',
+      'Licensed electrician in Orlando, FL for panel upgrades, new construction, EV chargers, security cameras and smart homes. Free estimate in 24h: (689) 248-7410.': 'Electricista en Orlando, FL: cambio de paneles, obras nuevas, cargadores eléctricos, cámaras de seguridad y domótica. Presupuesto gratis en 24h: (689) 248-7410.',
+      'Get a free, itemized estimate for electrical, new construction, CCTV or smart home work in Orlando, FL. Reply within 24 hours. Call (689) 248-7410.': 'Pida un presupuesto gratis y detallado para electricidad, obras nuevas, CCTV o domótica en Orlando, FL. Respuesta en menos de 24 horas. Llame al (689) 248-7410.',
+      'Vetra Services | Electrical, CCTV & Smart Home in Orlando': 'Vetra Services | Electricidad, CCTV y Domótica en Orlando',
+      'Electrical, security cameras and home automation for luxury homes, builders and house flippers in Orlando, FL.': 'Electricidad, cámaras de seguridad y domótica para casas de lujo, constructoras e inversionistas de house flipping en Orlando, FL.',
+      'Learn more': 'Más información',
+      'See all service areas': 'Ver todas las zonas de servicio',
+      'Panel upgrades': 'Cambio de paneles',
+      'Security cameras': 'Cámaras de seguridad',
+      'Home automation': 'Domótica',
+      'EV chargers and generators': 'Cargadores y generadores',
+      'Handyman services': 'Reparaciones menores (handyman)',
       'email': 'correo'
     }
   };
 
+  // Each language now has its own pre-translated page (/, /pt/, /es/), built by build.py
+  // from the dictionaries above. This script only translates texts created by JavaScript
+  // (form steps, errors) and gives Portuguese labels for the owner's lead alert.
   var LANGS = ['en', 'pt', 'es'];
-  var current = 'en';
-  var textNodes = [];
-  var attrNodes = [];
-  var baseTitle = document.title;
-
-  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  var current = LANGS.indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : 'en';
 
   function t(en, vars) {
     var out = en;
@@ -707,79 +729,19 @@
     return out;
   }
 
-  function translateKeepSpace(orig) {
-    var key = norm(orig);
-    if (!key || current === 'en') return orig;
-    var v = D[current][key];
-    if (v == null) return orig;
-    var lead = orig.match(/^\s*/)[0], trail = orig.match(/\s*$/)[0];
-    return lead + v + trail;
-  }
-
-  function collect() {
-    // Keep English option text as the submitted value so leads arrive in English.
-    document.querySelectorAll('option').forEach(function (o) {
-      if (!o.hasAttribute('value')) o.setAttribute('value', o.textContent.trim());
-    });
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        var p = n.parentElement;
-        if (!p || p.closest('script,style,.lang-switch') || (p.closest('svg') && !p.closest('text'))) return NodeFilter.FILTER_REJECT;
-        return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    var n;
-    while ((n = w.nextNode())) textNodes.push({ node: n, en: n.nodeValue });
-    document.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(function (el) {
-      ['placeholder', 'aria-label', 'alt'].forEach(function (a) {
-        if (el.hasAttribute(a)) attrNodes.push({ el: el, attr: a, en: el.getAttribute(a) });
-      });
-    });
-    document.querySelectorAll('a[href*="wa.me"][href*="text="]').forEach(function (a) {
-      attrNodes.push({ el: a, attr: 'href', en: a.getAttribute('href'), wa: true });
-    });
-  }
-
-  function apply(lang) {
-    if (LANGS.indexOf(lang) < 0) lang = 'en';
-    current = lang;
-    document.documentElement.lang = lang;
-    textNodes.forEach(function (r) { r.node.nodeValue = translateKeepSpace(r.en); });
-    attrNodes.forEach(function (r) {
-      if (r.wa) {
-        var base = r.en.split('?')[0];
-        r.el.setAttribute('href', base + '?text=' + encodeURIComponent(t("Hi Vetra, I'd like an estimate.")));
-      } else {
-        r.el.setAttribute(r.attr, translateKeepSpace(r.en));
-      }
-    });
-    document.title = translateKeepSpace(baseTitle);
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
-    });
-    try { localStorage.setItem('vetra-lang', lang); } catch (e) {}
-    document.dispatchEvent(new CustomEvent('vetra:lang', { detail: lang }));
-  }
-
-  function init() {
-    collect();
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('.lang-switch button');
-      if (b) apply(b.getAttribute('data-lang'));
-    });
-    var start = 'en';
-    try {
-      var q = new URLSearchParams(location.search).get('lang');
-      var saved = localStorage.getItem('vetra-lang');
-      start = q || saved || 'en';
-    } catch (e) {}
-    apply(start);
-  }
-
-  // Translate an English value into a given language (used for the owner's WhatsApp alert).
+  // Translate an English value into a given language (used for the owner's lead alert).
   function to(lang, en) { return (D[lang] && D[lang][en] != null) ? D[lang][en] : en; }
 
-  window.VetraI18n = { t: t, to: to, set: apply, lang: function () { return current; } };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // Old links such as /?lang=pt or /quote.html?lang=es go to the translated page.
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if ((q === 'pt' || q === 'es') && current === 'en') {
+      var page = location.pathname.split('/').pop();
+      var params = new URLSearchParams(location.search); params.delete('lang');
+      var rest = params.toString();
+      location.replace('/' + q + '/' + (page === 'index.html' ? '' : page) + (rest ? '?' + rest : '') + location.hash);
+    }
+  } catch (e) {}
+
+  window.VetraI18n = { t: t, to: to, lang: function () { return current; }, dict: D };
 })();
