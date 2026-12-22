@@ -21,8 +21,57 @@
     whatsappAlert: {
       phone: '+16892487410',
       apikey: ''
+    },
+    // Google Ads conversion tracking. Paste the IDs from Google Ads > Goals > Conversions
+    // (the tag looks like send_to: 'AW-123456789/AbCdEfGh'). While id is empty, nothing loads.
+    googleAds: {
+      id: '',          // 'AW-123456789'
+      leadLabel: '',   // label of the "Submit lead form" conversion
+      callLabel: '',   // label of the "Click to call" conversion
+      textLabel: ''    // label of the "Click to text" conversion
     }
   };
+
+  /* ===== Visit source (first page of the visit: ad, Google, Instagram...) ===== */
+  var SOURCE = (function () {
+    var q = new URLSearchParams(location.search), saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('vetra_source') || 'null'); } catch (e) {}
+    if (q.get('gclid') || q.get('utm_source') || !saved) {
+      var ref = document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '';
+      var src = {
+        source: q.get('utm_source') || (q.get('gclid') ? 'google ads' : '') || ref || (saved && saved.source) || 'direct',
+        campaign: q.get('utm_campaign') || '',
+        gclid: q.get('gclid') || (saved && saved.gclid) || '',
+        landing: location.pathname
+      };
+      try { sessionStorage.setItem('vetra_source', JSON.stringify(src)); } catch (e) {}
+      return src;
+    }
+    return saved;
+  })();
+
+  /* ===== Google Ads tag + call / text click conversions ===== */
+  var ads = CONFIG.googleAds;
+  function adsConversion(label, extra) {
+    if (!ads.id || !label || !window.gtag) return;
+    window.gtag('event', 'conversion', Object.assign({ send_to: ads.id + '/' + label }, extra || {}));
+  }
+  if (ads.id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ads.id);
+    var gs = document.createElement('script');
+    gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ads.id);
+    document.head.appendChild(gs);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+    if (!a) return;
+    var isText = a.getAttribute('href').indexOf('sms:') === 0;
+    adsConversion(isText ? ads.textLabel : ads.callLabel);
+    try { if (window.fbq) window.fbq('track', 'Contact', { method: isText ? 'text' : 'call' }); } catch (err) {}
+  }, true);
 
   function t(en, vars) { return window.VetraI18n ? window.VetraI18n.t(en, vars) : en.replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; }); }
 
@@ -216,7 +265,8 @@
       details: fd.get('details') || '-',
       preferred_contact: fd.get('contact_pref'),
       language: ({ en: 'English', pt: 'Portuguese', es: 'Spanish' })[document.documentElement.lang] || 'English',
-      source: (params.get('utm_source') || document.referrer || 'direct') + (params.get('utm_campaign') ? ' / ' + params.get('utm_campaign') : ''),
+      source: (SOURCE && SOURCE.source || 'direct') + (SOURCE && SOURCE.campaign ? ' / ' + SOURCE.campaign : '') + (SOURCE && SOURCE.landing ? ' (landed on ' + SOURCE.landing + ')' : ''),
+      gclid: (SOURCE && SOURCE.gclid) || '',
       page: location.href.split('#')[0],
       _honey: fd.get('_honey') || ''
     };
@@ -354,6 +404,7 @@
     s.classList.add('show');
     s.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // Conversion tracking hooks (fire only if GA4 / Meta Pixel are installed later)
+    try { adsConversion(ads.leadLabel, { value: 1.0, currency: 'USD' }); } catch (e) {}
     try { if (window.gtag) window.gtag('event', 'generate_lead', { value: 1, service: data.services }); } catch (e) {}
     try { if (window.fbq) window.fbq('track', 'Lead'); } catch (e) {}
   }
