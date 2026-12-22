@@ -23,7 +23,8 @@ O build gera (não edite esses arquivos à mão):
 |---|---|
 | `index.html`, `quote.html` (inglês) | `src/index.src.html`, `src/quote.src.html` |
 | `pt/`, `es/` (português e espanhol) | as mesmas fontes, traduzidas pelo dicionário de `assets/i18n.js` |
-| `services/<serviço>/` (7 páginas) | `src/pages.py` |
+| `services/<serviço>/` (7 páginas) | `src/pages.py` (inglês) |
+| `pt/services/...`, `es/services/...`, `pt/service-areas/`, `es/service-areas/` | `src/pages_i18n.py` (português e espanhol) |
 | `service-areas/` | `src/pages.py` (lista `AREAS`) |
 | `404.html`, `sitemap.xml` | gerados automaticamente |
 

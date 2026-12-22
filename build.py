@@ -182,56 +182,86 @@ for page in ("index", "quote"):
         if lang != "en":
             h = re.sub(r'(src|href)="assets/', r'\1="../assets/', h)
             h = h.replace('href="index.html"', 'href="./"')
+            h = h.replace('href="/services/', f'href="/{lang}/services/').replace('href="/service-areas/', f'href="/{lang}/service-areas/')
         if page == "index":
             h = h.replace("</head>", faq_schema(h) + "</head>", 1)
         BUILT[(page, lang)] = h
         write(("" if lang == "en" else lang + "/") + f"{page}.html", h)
 
 # ---------------------------------------------------------------- page chrome
-home = BUILT[("index", "en")]
-head_common = home[home.index('  <meta name="theme-color"'):home.index("  <script type=\"application/ld+json\">")]
-head_common = re.sub(r'  <link rel="canonical".*?\n(  <link rel="alternate".*?\n)*  <meta property="og:url".*?\n  <meta property="og:locale".*?\n', "", head_common, flags=re.S)
-head_common = re.sub(r'  <meta property="og:(title|description)".*?\n', "", head_common)
-pixel = home[home.index("<!-- Meta Pixel -->"):home.index("<!-- End Meta Pixel -->") + len("<!-- End Meta Pixel -->")]
-top = home[home.index('<div class="topbar">'):home.index('<main id="main">')]
-bottom = home[home.index("</main>") + len("</main>"):home.index("</body>")]
+from pages_i18n import UI, AREAS as AREAS_I18N, SERVICES as SERVICES_I18N  # noqa: E402
 
 
-def absolutize(chunk):
-    chunk = re.sub(r'(<a\b[^>]*?\bhref=")#(?!main)([\w-]+)"', r'\1/#\2"', chunk)
-    chunk = chunk.replace('href="/#top"', 'href="/"')
-    chunk = re.sub(r'(src|href)="assets/', r'\1="/assets/', chunk)
-    chunk = re.sub(r'href="quote\.html', 'href="/quote.html', chunk)
+def L(lang, path):
+    """Path of a page in a given language: L('pt', '/services/x/') -> '/pt/services/x/'."""
+    return path if lang == "en" else "/" + lang + path
+
+
+def U(lang, key, en):
+    return en if lang == "en" else UI[lang].get(key, en)
+
+
+LS_MARK = "<!--LANG_SWITCH-->"
+
+
+def absolutize(chunk, lang):
+    home_path = L(lang, "/")
+    chunk = re.sub(r'(<a\b[^>]*?\bhref=")#(?!main)([\w-]+)"', lambda m: f'{m.group(1)}{home_path}#{m.group(2)}"', chunk)
+    chunk = chunk.replace(f'href="{home_path}#top"', f'href="{home_path}"')
+    chunk = chunk.replace('href="./"', f'href="{home_path}"')
+    chunk = re.sub(r'(src|href)="(\.\./)?assets/', r'\1="/assets/', chunk)
+    chunk = re.sub(r'href="quote\.html', f'href="{L(lang, "/quote.html")}', chunk)
     return chunk
 
 
-head_common = absolutize(head_common)
-top = absolutize(top).replace(lang_switch("index", "en"), lang_switch("other", "en"))
-bottom = absolutize(bottom)
+CHROME = {}
+for lang in LANGS:
+    home = BUILT[("index", lang)]
+    head_common = home[home.index('  <meta name="theme-color"'):home.index("  <script type=\"application/ld+json\">")]
+    head_common = re.sub(r'  <link rel="canonical".*?\n(  <link rel="alternate".*?\n)*  <meta property="og:url".*?\n  <meta property="og:locale".*?\n', "", head_common, flags=re.S)
+    head_common = re.sub(r'  <meta property="og:(title|description)".*?\n', "", head_common)
+    pixel = home[home.index("<!-- Meta Pixel -->"):home.index("<!-- End Meta Pixel -->") + len("<!-- End Meta Pixel -->")]
+    top = re.sub(r'<nav class="lang-switch".*?</nav>', LS_MARK, home[home.index('<div class="topbar">'):home.index('<main id="main">')], count=1, flags=re.S)
+    assert LS_MARK in top
+    bottom = home[home.index("</main>") + len("</main>"):home.index("</body>")]
+    CHROME[lang] = {"head": absolutize(head_common, lang), "pixel": pixel,
+                    "top": absolutize(top, lang), "bottom": absolutize(bottom, lang)}
 
 
-def page_shell(title, desc, path, body, extra_schema, og_image=f"{SITE}/assets/og-image.jpg"):
+def switch_for(paths, cur):
+    links = []
+    for l in LANGS:
+        cur_attr = ' aria-current="true"' if l == cur else ""
+        links.append(f'<a href="{paths[l]}" hreflang="{l}" lang="{l}"{cur_attr}>{l.upper()}</a>')
+    return '<nav class="lang-switch" aria-label="Language">' + "".join(links) + "</nav>"
+
+
+def page_shell(lang, title, desc, paths, body, extra_schema, og_image=f"{SITE}/assets/og-image.jpg"):
+    c = CHROME[lang]
+    path = paths[lang]
+    alts = "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{SITE}{paths[l]}">' for l in LANGS)
+    alts += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}">'
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
-  <link rel="canonical" href="{SITE}{path}">
+  <link rel="canonical" href="{SITE}{path}">{alts}
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{SITE}{path}">
-  <meta property="og:locale" content="en_US">
-{head_common.replace(f'{SITE}/assets/og-image.jpg', og_image)}{extra_schema}{pixel}
+  <meta property="og:locale" content="{LOCALE[lang]}">
+{c['head'].replace(f'{SITE}/assets/og-image.jpg', og_image)}{extra_schema}{c['pixel']}
 </head>
 <body>
 {SPRITE}
-<a class="sr-only" href="#main">Skip to content</a>
-{top}<main id="main">
+<a class="sr-only" href="#main">{e(U(lang, "Skip to content", "Skip to content")) if lang == "en" else e(D[lang]["Skip to content"])}</a>
+{c['top'].replace(LS_MARK, switch_for(paths, lang))}<main id="main">
 {body}
 </main>
-{bottom}</body>
+{c['bottom']}</body>
 </html>
 """
 
@@ -252,55 +282,67 @@ def crumbs_schema(items):
     return json.dumps(data, ensure_ascii=False)
 
 
-def icon(name, cls=""):
-    return f'<svg{(" class=%s" % chr(34) + cls + chr(34)) if cls else ""}><use href="#{name}"/></svg>'
+def icon(name):
+    return f'<svg><use href="#{name}"/></svg>'
 
 
-CTA = """<section style="padding-bottom:0">
+def cta(lang, heading, q):
+    e = html.escape
+    return f"""<section style="padding-bottom:0">
   <div class="container">
     <div class="cta-band reveal">
       <div>
-        <h2>{h}</h2>
-        <p>Tell us what you need and get a written estimate within 24 hours.</p>
+        <h2>{e(heading)}</h2>
+        <p>{e(U(lang, 'cta_p', 'Tell us what you need and get a written estimate within 24 hours.'))}</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-lime" href="/quote.html{q}">Get my free estimate <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-lime" href="{L(lang, '/quote.html')}{q}">{e(U(lang, 'Get my free estimate', 'Get my free estimate'))} <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn-outline-white" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>(689) 248-7410</a>
       </div>
     </div>
   </div>
 </section>"""
 
+
+def svc(lang, slug):
+    base = BY_SLUG[slug]
+    return base if lang == "en" else {**base, **SERVICES_I18N[lang][slug]}
+
+
 BY_SLUG = {s["slug"]: s for s in SERVICES}
+e = html.escape
 
 # ---------------------------------------------------------------- service pages
-for s in SERVICES:
-    path = f"/services/{s['slug']}/"
-    q = f"?service={s['quote']}"
-    items = [("Home", "/"), ("Services", "/#services"), (s["name"], path)]
-    if s["image"]:
-        visual = f'<div class="hero-photo"><img src="/assets/img/services/{s["image"]}" alt="{html.escape(s["image_alt"])}" width="1200" height="1020" fetchpriority="high"></div>'
-        og = f"{SITE}/assets/og-image.jpg"
-    else:
-        visual = f'<div class="hero-art" aria-hidden="true">{icon(s["icon"])}</div>'
-        og = f"{SITE}/assets/og-image.jpg"
-    li = lambda xs: "".join(f'<li>{icon("i-check-c")}{html.escape(x)}</li>' for x in xs)
-    faqs = "".join(
-        f'<details class="reveal"{" open" if i == 0 else ""}><summary>{html.escape(qq)}<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans"><p>{html.escape(a)}</p></div></details>'
-        for i, (qq, a) in enumerate(s["faqs"]))
-    related = "".join(
-        f'<a href="/services/{r}/"><span class="ic">{icon(BY_SLUG[r]["icon"])}</span>{html.escape(BY_SLUG[r]["name"])}</a>'
-        for r in s["related"])
-    body = f"""<section class="page-hero">
+for base in SERVICES:
+    slug = base["slug"]
+    paths = {l: L(l, f"/services/{slug}/") for l in LANGS}
+    for lang in LANGS:
+        s = svc(lang, slug)
+        path = paths[lang]
+        q = f"?service={s['quote']}"
+        home_path = L(lang, "/")
+        items = [(U(lang, "Home", "Home"), home_path), (U(lang, "Services", "Services"), home_path + "#services"), (s["name"], path)]
+        if s["image"]:
+            visual = f'<div class="hero-photo"><img src="/assets/img/services/{s["image"]}" alt="{e(s["image_alt"])}" width="1200" height="1020" fetchpriority="high"></div>'
+        else:
+            visual = f'<div class="hero-art" aria-hidden="true">{icon(s["icon"])}</div>'
+        li = lambda xs: "".join(f'<li>{icon("i-check-c")}{e(x)}</li>' for x in xs)
+        faqs = "".join(
+            f'<details class="reveal"{" open" if i == 0 else ""}><summary>{e(qq)}<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><div class="ans"><p>{e(a)}</p></div></details>'
+            for i, (qq, a) in enumerate(s["faqs"]))
+        related = "".join(
+            f'<a href="{L(lang, "/services/" + r + "/")}"><span class="ic">{icon(BY_SLUG[r]["icon"])}</span>{e(svc(lang, r)["name"])}</a>'
+            for r in s["related"])
+        body = f"""<section class="page-hero">
   <div class="container grid">
     <div>
       {crumbs(items)}
-      <span class="eyebrow">{html.escape(s['eyebrow'])}</span>
-      <h1>{html.escape(s['h1'])}</h1>
-      <p class="lead">{html.escape(s['lead'])}</p>
+      <span class="eyebrow">{e(s['eyebrow'])}</span>
+      <h1>{e(s['h1'])}</h1>
+      <p class="lead">{e(s['lead'])}</p>
       <div class="hero-actions">
-        <a class="btn btn-lime" href="/quote.html{q}">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>Call (689) 248-7410</a>
+        <a class="btn btn-lime" href="{L(lang, '/quote.html')}{q}">{e(U(lang, 'Get a Free Estimate', 'Get a Free Estimate'))} <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>{e(U(lang, 'Call (689) 248-7410', 'Call (689) 248-7410'))}</a>
       </div>
     </div>
     {visual}
@@ -310,11 +352,11 @@ for s in SERVICES:
 <section class="section" style="padding-top:0">
   <div class="container two-col">
     <div class="prose reveal">
-      <h2>{html.escape(s['intro_h2'])}</h2>
-      {''.join(f'<p>{html.escape(p)}</p>' for p in s['intro'])}
+      <h2>{e(s['intro_h2'])}</h2>
+      {''.join(f'<p>{e(p)}</p>' for p in s['intro'])}
     </div>
     <div class="info-card reveal">
-      <h3>{html.escape(s['signs_h'])}</h3>
+      <h3>{e(s['signs_h'])}</h3>
       <ul class="checklist">{li(s['signs'])}</ul>
     </div>
   </div>
@@ -324,8 +366,8 @@ for s in SERVICES:
   <div class="container two-col">
     <div class="section-head reveal" style="margin-bottom:0">
       <span class="eyebrow">Vetra Services</span>
-      <h2>{html.escape(s['includes_h'])}</h2>
-      <p>Licensed and insured electrical work in Orlando and Central Florida, with a written estimate before we start.</p>
+      <h2>{e(s['includes_h'])}</h2>
+      <p>{e(U(lang, 'includes_sub', 'Licensed and insured electrical work in Orlando and Central Florida, with a written estimate before we start.'))}</p>
     </div>
     <ul class="checklist reveal" style="margin-top:8px">{li(s['includes'])}</ul>
   </div>
@@ -334,9 +376,9 @@ for s in SERVICES:
 <section class="section">
   <div class="container faq-wrap">
     <div class="section-head reveal" style="margin-bottom:0">
-      <span class="eyebrow">FAQ</span>
-      <h2>Common questions</h2>
-      <p>Don't see yours? Call or text and a real person will answer.</p>
+      <span class="eyebrow">{e(U(lang, 'FAQ', 'FAQ'))}</span>
+      <h2>{e(U(lang, 'Common questions', 'Common questions'))}</h2>
+      <p>{e(U(lang, "Don't see yours? Call or text and a real person will answer.", "Don't see yours? Call or text and a real person will answer."))}</p>
     </div>
     <div class="faq">{faqs}</div>
   </div>
@@ -344,60 +386,64 @@ for s in SERVICES:
 
 <section class="section" style="padding-top:0;padding-bottom:clamp(48px,6vw,72px)">
   <div class="container">
-    <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">Related services</span><h2>More from Vetra</h2></div>
-    <div class="related reveal">{related}<a href="/service-areas/"><span class="ic">{icon('i-pin')}</span>Service areas</a></div>
+    <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">{e(U(lang, 'Related services', 'Related services'))}</span><h2>{e(U(lang, 'More from Vetra', 'More from Vetra'))}</h2></div>
+    <div class="related reveal">{related}<a href="{L(lang, '/service-areas/')}"><span class="ic">{icon('i-pin')}</span>{e(U(lang, 'Service areas', 'Service areas'))}</a></div>
   </div>
 </section>
 
-{CTA.format(h=html.escape('Ready to start your project?'), q=q)}"""
-    service_ld = {
-        "@context": "https://schema.org", "@type": "Service", "name": s["h1"], "serviceType": s["name"],
-        "description": s["description"], "url": SITE + path,
-        "provider": {"@type": "Electrician", "name": "Vetra Services", "url": SITE + "/", "telephone": "+1-689-248-7410"},
-        "areaServed": [{"@type": "City", "name": a} for a, _ in AREAS],
-    }
-    faq_ld = faq_schema(body)
-    schema = ('<script type="application/ld+json">' + json.dumps(service_ld, ensure_ascii=False) + "</script>\n"
-              + '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n" + faq_ld)
-    write(f"services/{s['slug']}/index.html", page_shell(s["title"], s["description"], path, body, schema, og))
+{cta(lang, U(lang, 'Ready to start your project?', 'Ready to start your project?'), q)}"""
+        service_ld = {
+            "@context": "https://schema.org", "@type": "Service", "name": s["h1"], "serviceType": s["name"],
+            "description": s["description"], "url": SITE + path, "inLanguage": lang,
+            "provider": {"@type": "Electrician", "name": "Vetra Services", "url": SITE + "/", "telephone": "+1-689-248-7410"},
+            "areaServed": [{"@type": "City", "name": a} for a, _ in AREAS],
+        }
+        schema = ('<script type="application/ld+json">' + json.dumps(service_ld, ensure_ascii=False) + "</script>\n"
+                  + '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n" + faq_schema(body))
+        write(path.lstrip("/") + "index.html", page_shell(lang, s["title"], s["description"], paths, body, schema))
 
 # ---------------------------------------------------------------- service areas
-items = [("Home", "/"), ("Service areas", "/service-areas/")]
-cities = "".join(f'<div class="city reveal"><h3>{icon("i-pin")}{html.escape(c)}</h3><p>{html.escape(t)}</p></div>' for c, t in AREAS)
-svc_links = "".join(f'<a href="/services/{s["slug"]}/"><span class="ic">{icon(s["icon"])}</span>{html.escape(s["name"])}</a>' for s in SERVICES)
-body = f"""<section class="page-hero">
+paths = {l: L(l, "/service-areas/") for l in LANGS}
+for lang in LANGS:
+    home_path = L(lang, "/")
+    items = [(U(lang, "Home", "Home"), home_path), (U(lang, "Service areas", "Service areas"), paths[lang])]
+    descs = [t for _, t in AREAS] if lang == "en" else AREAS_I18N[lang]
+    cities = "".join(f'<div class="city reveal"><h3>{icon("i-pin")}{e(c)}</h3><p>{e(t)}</p></div>' for (c, _), t in zip(AREAS, descs))
+    svc_links = "".join(f'<a href="{L(lang, "/services/" + b["slug"] + "/")}"><span class="ic">{icon(b["icon"])}</span>{e(svc(lang, b["slug"])["name"])}</a>' for b in SERVICES)
+    body = f"""<section class="page-hero">
   <div class="container">
     {crumbs(items)}
-    <span class="eyebrow">Service areas</span>
-    <h1>Electrician serving Orlando and Central Florida</h1>
-    <p class="lead">Vetra Services is based in Orlando and works across Orange, Seminole, Osceola and Lake counties. Here are the cities we serve most often.</p>
+    <span class="eyebrow">{e(U(lang, 'areas_eyebrow', 'Service areas'))}</span>
+    <h1>{e(U(lang, 'areas_h1', 'Electrician serving Orlando and Central Florida'))}</h1>
+    <p class="lead">{e(U(lang, 'areas_lead', 'Vetra Services is based in Orlando and works across Orange, Seminole, Osceola and Lake counties. Here are the cities we serve most often.'))}</p>
     <div class="hero-actions">
-      <a class="btn btn-lime" href="/quote.html">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>Call (689) 248-7410</a>
+      <a class="btn btn-lime" href="{L(lang, '/quote.html')}">{e(U(lang, 'Get a Free Estimate', 'Get a Free Estimate'))} <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>{e(U(lang, 'Call (689) 248-7410', 'Call (689) 248-7410'))}</a>
     </div>
   </div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="city-grid">{cities}</div>
-    <p class="svc-note reveal" style="justify-content:flex-start;margin-top:28px">{icon('i-pin')}Not on the list? If you are in Central Florida, call or text us. We likely cover your area.</p>
+    <p class="svc-note reveal" style="justify-content:flex-start;margin-top:28px">{icon('i-pin')}{e(U(lang, 'areas_note', 'Not on the list? If you are in Central Florida, call or text us. We likely cover your area.'))}</p>
   </div>
 </section>
 <section class="section services">
   <div class="container">
-    <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">What we do</span><h2>Services in every area</h2></div>
+    <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">{e(U(lang, 'What we do', 'What we do'))}</span><h2>{e(U(lang, 'Services in every area', 'Services in every area'))}</h2></div>
     <div class="related reveal">{svc_links}</div>
   </div>
 </section>
-{CTA.format(h='Need an electrician near you?', q='')}"""
-area_ld = {"@context": "https://schema.org", "@type": "Electrician", "name": "Vetra Services", "url": SITE + "/",
-           "telephone": "+1-689-248-7410", "areaServed": [{"@type": "City", "name": a} for a, _ in AREAS]}
-schema = ('<script type="application/ld+json">' + json.dumps(area_ld, ensure_ascii=False) + "</script>\n"
-          + '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n")
-write("service-areas/index.html", page_shell(
-    "Service Areas: Electrician in Orlando & Central Florida | Vetra",
-    "Vetra Services is an electrician serving Orlando, Windermere, Winter Park, Dr. Phillips, Lake Nona, Kissimmee, Clermont, Lake Mary and nearby Central Florida cities.",
-    "/service-areas/", body, schema))
+{cta(lang, U(lang, 'Need an electrician near you?', 'Need an electrician near you?'), '')}"""
+    area_ld = {"@context": "https://schema.org", "@type": "Electrician", "name": "Vetra Services", "url": SITE + "/",
+               "telephone": "+1-689-248-7410", "areaServed": [{"@type": "City", "name": a} for a, _ in AREAS]}
+    schema = ('<script type="application/ld+json">' + json.dumps(area_ld, ensure_ascii=False) + "</script>\n"
+              + '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n")
+    write(paths[lang].lstrip("/") + "index.html", page_shell(
+        lang,
+        U(lang, "areas_title", "Service Areas: Electrician in Orlando & Central Florida | Vetra"),
+        U(lang, "areas_desc", "Vetra Services is an electrician serving Orlando, Windermere, Winter Park, Dr. Phillips, Lake Nona, Kissimmee, Clermont, Lake Mary and nearby Central Florida cities."),
+        paths, body, schema))
 
 # ---------------------------------------------------------------- 404
 body = """<section class="page-hero">
@@ -411,7 +457,7 @@ body = """<section class="page-hero">
     </div>
   </div>
 </section>"""
-write("404.html", page_shell("Page not found | Vetra Services", "The page you are looking for does not exist.", "/404.html", body, "")
+write("404.html", page_shell("en", "Page not found | Vetra Services", "The page you are looking for does not exist.", {l: L(l, "/") for l in LANGS} | {"en": "/404.html"}, body, "")
       .replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1))
 
 # ---------------------------------------------------------------- sitemap
@@ -422,9 +468,11 @@ for page in ("index", "quote"):
         alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{lang_path(page, "en")}"/>'
         pr = "1.0" if page == "index" else "0.9"
         urls.append(f"  <url>\n    <loc>{SITE}{lang_path(page, lang)}</loc>{alts}\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>")
-for s in SERVICES:
-    urls.append(f"  <url>\n    <loc>{SITE}/services/{s['slug']}/</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>")
-urls.append(f"  <url>\n    <loc>{SITE}/service-areas/</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>")
+for rel, pr in [(f"/services/{x['slug']}/", "0.8") for x in SERVICES] + [("/service-areas/", "0.7")]:
+    for lang in LANGS:
+        alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{L(l, rel)}"/>' for l in LANGS)
+        alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{rel}"/>'
+        urls.append(f"  <url>\n    <loc>{SITE}{L(lang, rel)}</loc>{alts}\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
       + "\n".join(urls) + "\n</urlset>\n")
 
