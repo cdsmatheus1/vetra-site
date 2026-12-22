@@ -548,3 +548,6 @@ a[href^="tel:"], .phone-pill, .nav a, .header-cta .btn, .lang-switch { white-spa
 @media (max-width: 640px) {
   .related, .city-grid { grid-template-columns: 1fr; }
 }
+
+/* SMS ("Text us") button for US visitors */
+.fab .sms { background: var(--lime); color: var(--navy); }

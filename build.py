@@ -125,6 +125,8 @@ def translate_html(src, lang):
         res = res.replace("text=Hi%20Vetra%2C%20I%27d%20like%20an%20estimate.",
                           "text=" + urlquote(D[lang]["Hi Vetra, I'd like an estimate."], safe=""))
         res = res.replace("text=" + en_wa, "text=" + urlquote(D[lang]["Hi Vetra, I'd like an estimate."], safe=""))
+        res = res.replace("body=Hi%20Vetra%2C%20I%27d%20like%20an%20estimate.",
+                          "body=" + urlquote(D[lang]["Hi Vetra, I'd like an estimate."], safe=""))
     return res
 
 
@@ -178,6 +180,10 @@ for page in ("index", "quote"):
     for lang in LANGS:
         h = src.replace("{{SEO_LINKS}}", seo_links(page, lang)).replace("{{LANG_SWITCH}}", lang_switch(page, lang))
         h = h.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+        # <!--en-->...<!--/en--> only on English pages (e.g. SMS button); <!--intl-->...<!--/intl--> only on PT/ES.
+        drop = "intl" if lang == "en" else "en"
+        h = re.sub(r"<!--%s-->.*?<!--/%s-->\n?" % (drop, drop), "", h, flags=re.S)
+        h = re.sub(r"<!--/?(en|intl)-->", "", h)
         h = translate_html(h, lang)
         if lang != "en":
             h = re.sub(r'(src|href)="assets/', r'\1="../assets/', h)
