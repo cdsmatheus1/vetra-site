@@ -27,7 +27,7 @@ O build gera (não edite esses arquivos à mão):
 | `services/<serviço>/` (7 páginas) | `src/pages.py` (inglês) |
 | `pt/services/...`, `es/services/...`, `pt/service-areas/`, `es/service-areas/` | `src/pages_i18n.py` (português e espanhol) |
 | `service-areas/` | `src/pages.py` (lista `AREAS`) |
-| `blog/` e `blog/<guia>/` (guias em inglês) | `src/articles.py` |
+| `blog/`, `pt/blog/`, `es/blog/` (guias) | `src/articles.py` (inglês) e `src/articles_i18n.py` (português e espanhol) |
 | `404.html`, `sitemap.xml` | gerados automaticamente |
 
 Para mudar um texto traduzido, edite `assets/i18n.js` (texto em inglês à esquerda, tradução à direita).
