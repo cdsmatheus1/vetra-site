@@ -5,7 +5,7 @@ ARTICLES = [
     {
         "slug": "electrical-panel-upgrade-orlando",
         "title": "Panel Upgrade in Orlando: Signs, Steps and Cost Factors",
-        "description": "How to tell your electrical panel needs an upgrade, how the process works in Orlando and what affects the price. A guide from a local electrician.",
+        "description": "How to tell your electrical panel needs an upgrade, how the process works in Orlando and what affects the price. A guide from Vetra Services.",
         "h1": "Electrical panel upgrade in Orlando: signs, steps and what affects the cost",
         "date": "2026-12-23",
         "image": "panel",

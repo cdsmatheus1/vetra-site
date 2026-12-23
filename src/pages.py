@@ -57,9 +57,9 @@ SERVICES = [
         "eyebrow": "Security cameras",
         "h1": "Security camera installation in Orlando",
         "lead": "See your home or business live from anywhere. We design and install 4K camera systems with clean wiring, reliable power and everything set up on your phone before we leave.",
-        "intro_h2": "Installed by electricians, built to last",
+        "intro_h2": "Installed by electrical professionals, built to last",
         "intro": [
-            "Many camera systems fail because of the installation, not the camera: weak WiFi, loose cables or a power supply that cuts out. Because we are electricians first, every camera gets a solid wired connection and proper power.",
+            "Many camera systems fail because of the installation, not the camera: weak WiFi, loose cables or a power supply that cuts out. Because we are an electrical company first, every camera gets a solid wired connection and proper power.",
             "We plan the coverage with you: entrances, driveway, garage, backyard and pool area, or the register and back door of a business. Then we install, configure the recorder and teach you how to use the app.",
         ],
         "signs_h": "Popular setups",
@@ -99,7 +99,7 @@ SERVICES = [
         "description": "Smart home automation in Orlando, FL: lighting scenes, smart switches, locks, shades, WiFi and network cabling, all controlled from one app.",
         "eyebrow": "Home automation",
         "h1": "Smart home automation in Orlando",
-        "lead": "Control lights, shades, locks and climate from one app. We install and configure smart home systems that work reliably, because they are wired and powered by electricians.",
+        "lead": "Control lights, shades, locks and climate from one app. We install and configure smart home systems that work reliably, because they are wired and powered by our electrical team.",
         "intro_h2": "A smarter home that simply works",
         "intro": [
             "Home automation is more than gadgets. Done well, it means lights that set the mood with one tap, a front door you can open for a guest from anywhere and a home that looks lived in while you travel.",
@@ -169,7 +169,7 @@ SERVICES = [
         "faqs": [
             ("How long does it take to install an EV charger?", "Most home EV charger installations take a few hours when the panel has enough capacity. If an upgrade is needed, we will tell you during the estimate."),
             ("Do I need a panel upgrade for an EV charger?", "Not always. We run a load calculation first. Many homes have room for a charger; others need a panel upgrade or a load management device."),
-            ("Can I connect a portable generator to my house?", "Yes, safely, with an interlock kit or a transfer switch installed by an electrician. Never plug a generator into an outlet: it can injure utility workers and damage equipment."),
+            ("Can I connect a portable generator to my house?", "Yes, safely, with an interlock kit or a transfer switch installed by a licensed electrical contractor. Never plug a generator into an outlet: it can injure utility workers and damage equipment."),
             ("Do I need a permit?", "Yes. EV chargers, interlocks and transfer switches require a permit. We handle it and schedule the inspection."),
         ],
         "related": ["electrical-panel-upgrade", "home-automation", "commercial-electrician"],
@@ -184,7 +184,7 @@ SERVICES = [
         "title": "New Construction & House Flipping Electrician in Orlando",
         "description": "Electrical subcontractor for builders and house flippers in Orlando, FL: rough in, trim out, service, permits and inspections. Itemized bids and volume pricing.",
         "eyebrow": "Builders and house flippers",
-        "h1": "Electrician for new construction and house flipping in Orlando",
+        "h1": "Electrical services for new construction and house flipping in Orlando",
         "lead": "A reliable electrical sub that shows up, passes inspection and keeps your schedule. From plan review to final inspection, we keep your project moving to closing.",
         "intro_h2": "Built around your schedule",
         "intro": [
@@ -227,7 +227,7 @@ SERVICES = [
         "title": "Commercial Electrician in Orlando, FL | Vetra Services",
         "description": "Commercial electrician in Orlando, FL: tenant improvements, dedicated circuits, LED retrofits, cameras and maintenance for offices, stores and restaurants.",
         "eyebrow": "Commercial electrical",
-        "h1": "Commercial electrician in Orlando",
+        "h1": "Commercial electrical services in Orlando",
         "lead": "Electrical work for offices, stores and restaurants, scheduled around your business hours. Build outs, upgrades, lighting and maintenance with permits handled.",
         "intro_h2": "Keep your business running",
         "intro": [

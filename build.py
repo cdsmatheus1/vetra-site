@@ -344,14 +344,14 @@ BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 EN_BLOG = {"Home": "Home", "Guides": "Guides", "Guide": "Guide", "by": "By Vetra Services", "min_read": "min read",
            "side_h": "Free written estimate",
-           "side_p": "Licensed and insured electrician in Orlando and Central Florida. Reply within 24 hours.",
+           "side_p": "Licensed and insured electrical company in Orlando and Central Florida. Reply within 24 hours.",
            "Get a Free Estimate": "Get a Free Estimate", "Related service:": "Related service:",
            "More guides": "More guides", "Keep reading": "Keep reading", "Have a project in mind?": "Have a project in mind?",
            "Read the guide": "Read the guide", "index_h1": "Electrical guides for Orlando homeowners and builders",
-           "index_lead": "Practical answers from a local electrician: panel upgrades, insurance inspections, EV chargers, generators and house flipping in Central Florida.",
+           "index_lead": "Practical answers from the Vetra Services team: panel upgrades, insurance inspections, EV chargers, generators and house flipping in Central Florida.",
            "index_title": "Electrical Guides for Orlando Homes | Vetra Services",
-           "index_desc": "Guides from a local Orlando electrician: panel upgrades, 4 point inspections, EV chargers, hurricane generators and electrical checklists for house flippers.",
-           "Prefer to talk to an electrician?": "Prefer to talk to an electrician?", "guide_prefix": "Guide:"}
+           "index_desc": "Guides from Vetra Services in Orlando: panel upgrades, 4 point inspections, EV chargers, hurricane generators and electrical checklists for house flippers.",
+           "Prefer to talk to an electrician?": "Prefer to talk to our team?", "guide_prefix": "Guide:"}
 
 
 def BT(lang, key, en=None):
@@ -476,7 +476,7 @@ for lang in LANGS:
   <div class="container">
     {crumbs(items)}
     <span class="eyebrow">{e(U(lang, 'areas_eyebrow', 'Service areas'))}</span>
-    <h1>{e(U(lang, 'areas_h1', 'Electrician serving Orlando and Central Florida'))}</h1>
+    <h1>{e(U(lang, 'areas_h1', 'Electrical services in Orlando and Central Florida'))}</h1>
     <p class="lead">{e(U(lang, 'areas_lead', 'Vetra Services is based in Orlando and works across Orange, Seminole, Osceola and Lake counties. Here are the cities we serve most often.'))}</p>
     <div class="hero-actions">
       <a class="btn btn-lime" href="{L(lang, '/quote.html')}">{e(U(lang, 'Get a Free Estimate', 'Get a Free Estimate'))} <svg><use href="#i-arrow"/></svg></a>
@@ -496,7 +496,7 @@ for lang in LANGS:
     <div class="related reveal">{svc_links}</div>
   </div>
 </section>
-{cta(lang, U(lang, 'Need an electrician near you?', 'Need an electrician near you?'), '')}"""
+{cta(lang, U(lang, 'Need an electrician near you?', 'Need electrical services near you?'), '')}"""
     area_ld = {"@context": "https://schema.org", "@type": "Electrician", "name": "Vetra Services", "url": SITE + "/",
                "telephone": "+1-689-248-7410", "areaServed": [{"@type": "City", "name": a} for a, _ in AREAS]}
     schema = ('<script type="application/ld+json">' + json.dumps(area_ld, ensure_ascii=False) + "</script>\n"
@@ -504,7 +504,7 @@ for lang in LANGS:
     write(paths[lang].lstrip("/") + "index.html", page_shell(
         lang,
         U(lang, "areas_title", "Service Areas: Electrician in Orlando & Central Florida | Vetra"),
-        U(lang, "areas_desc", "Vetra Services is an electrician serving Orlando, Windermere, Winter Park, Dr. Phillips, Lake Nona, Kissimmee, Clermont, Lake Mary and nearby Central Florida cities."),
+        U(lang, "areas_desc", "Electrical company serving Orlando, Windermere, Winter Park, Dr. Phillips, Lake Nona, Kissimmee, Clermont, Lake Mary and nearby Central Florida cities."),
         paths, body, schema))
 
 # ---------------------------------------------------------------- guides (blog, EN/PT/ES)
