@@ -2,6 +2,13 @@
    Vetra Services — main stylesheet
    Brand: blue #4364AF · lime #D7DF21 · navy #131F33 · white
    ========================================================== */
+/* Self-hosted fonts (SIL Open Font License), latin subset incl. accents */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("fonts/plus-jakarta-sans.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --blue: #4364af;
   --blue-600: #34539a;
@@ -218,7 +225,7 @@ p { margin: 0 0 1em; }
 .tl-item { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: border-color .2s, box-shadow .2s; }
 .tl-item:hover { border-color: var(--blue-100); box-shadow: var(--shadow); }
 .tl-item .num { width: 56px; height: 56px; border-radius: 16px; background: var(--navy); color: var(--lime); font-family: var(--display); font-weight: 700; font-size: 1.25rem; display: grid; place-items: center; }
-.tl-item h4 { font-size: 1.12rem; margin-bottom: .25em; }
+.tl-item h3, .tl-item h4 { font-size: 1.12rem; margin-bottom: .25em; }
 .tl-item p { margin: 0; color: var(--muted); font-size: .94rem; }
 .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0 32px; }
 .perk { display: flex; gap: 12px; align-items: flex-start; }
@@ -323,7 +330,7 @@ p { margin: 0 0 1em; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
 .footer .logo-box { display: inline-block; background: #fff; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; }
 .footer .logo-box img { height: 40px; width: auto; }
-.footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; font-family: var(--font); letter-spacing: 0; }
+.footer h3, .footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; font-family: var(--font); letter-spacing: 0; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .footer a:hover { color: var(--lime); }
 .footer .big-phone { font-family: var(--display); font-size: 1.6rem; font-weight: 700; color: #fff; display: block; margin-bottom: 6px; }

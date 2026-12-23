@@ -21,9 +21,9 @@
   <meta property="og:image" content="https://www.vetraservices.tech/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Instalação de câmeras de segurança em Orlando", "serviceType": "Câmeras de segurança", "description": "Instalação de câmeras de segurança (CFTV) 4K em Orlando, FL para casas, imóveis de aluguel e empresas. Fiação caprichada, gravação em NVR e acesso pelo celular.", "url": "https://www.vetraservices.tech/pt/services/security-camera-installation/", "inLanguage": "pt", "provider": {"@type": "Electrician", "name": "Vetra Services", "url": "https://www.vetraservices.tech/", "telephone": "+1-689-248-7410"}, "areaServed": [{"@type": "City", "name": "Orlando"}, {"@type": "City", "name": "Windermere"}, {"@type": "City", "name": "Winter Park"}, {"@type": "City", "name": "Dr. Phillips"}, {"@type": "City", "name": "Lake Nona"}, {"@type": "City", "name": "Winter Garden"}, {"@type": "City", "name": "Kissimmee"}, {"@type": "City", "name": "Clermont"}, {"@type": "City", "name": "Lake Mary"}, {"@type": "City", "name": "Sanford"}, {"@type": "City", "name": "Oviedo"}, {"@type": "City", "name": "Apopka"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.vetraservices.tech/pt/"}, {"@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://www.vetraservices.tech/pt/#services"}, {"@type": "ListItem", "position": 3, "name": "Câmeras de segurança", "item": "https://www.vetraservices.tech/pt/services/security-camera-installation/"}]}</script>
@@ -98,7 +98,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
 <!-- Header -->
 <header class="header" id="header">
   <div class="container">
-    <a class="brand" href="/pt/" aria-label="Página inicial da Vetra Services"><img src="/assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
+    <a class="brand" href="/pt/" aria-label="Página inicial da Vetra Services"><img src="/assets/logo-sm.png" alt="Vetra Services" width="118" height="46"></a>
     <nav class="nav" aria-label="Principal">
       <a href="/pt/#services">Serviços</a>
       <a href="/pt/#builders">Construtoras e Flippers</a>
@@ -107,7 +107,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
       <a href="/pt/#faq">Dúvidas</a>
     </nav>
     <div class="header-cta">
-      <a class="phone-pill" href="tel:+16892487410">
+      <a class="phone-pill" href="tel:+16892487410" aria-label="Ligue (689) 248-7410">
         <span class="ic"><svg><use href="#i-phone"/></svg></span>
         <div><small>Ligue ou mande mensagem</small>(689) 248-7410</div>
       </a>
@@ -117,7 +117,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="drawer-panel" role="dialog" aria-label="Menu">
     <button class="close" id="drawerClose" aria-label="Fechar menu"><svg><use href="#i-x"/></svg></button>
     <nav>
@@ -145,7 +145,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <a class="btn btn-ghost" href="tel:+16892487410"><svg><use href="#i-phone"/></svg>Ligue (689) 248-7410</a>
       </div>
     </div>
-    <div class="hero-photo"><img src="/assets/img/services/cam.jpg" alt="Câmera de segurança 4K instalada na parede externa de uma casa na Flórida" width="1200" height="1020" fetchpriority="high"></div>
+    <div class="hero-photo"><picture><source type="image/webp" sizes="(max-width: 900px) 100vw, 560px" srcset="/assets/img/services/cam-640.webp 640w, /assets/img/services/cam.webp 1200w"><img src="/assets/img/services/cam.jpg" alt="Câmera de segurança 4K instalada na parede externa de uma casa na Flórida" width="1200" height="1020" fetchpriority="high"></picture></div>
   </div>
 </section>
 
@@ -212,19 +212,19 @@ fbq('init','1680957116949878');fbq('track','PageView');
   <div class="container">
     <div class="footer-grid">
       <div>
-        <span class="logo-box"><img src="/assets/logo.png" alt="Vetra Services" width="102" height="40"></span>
+        <span class="logo-box"><img src="/assets/logo-sm.png" alt="Vetra Services" width="102" height="40" loading="lazy"></span>
         <p>Elétrica, CFTV e automação de alto padrão para casas de luxo, construtoras e investidores em Orlando, FL.</p>
       </div>
       <div>
-        <h4>Serviços</h4>
+        <h3>Serviços</h3>
         <ul><li><a href="/pt/services/electrical-panel-upgrade/">Troca de painel</a></li><li><a href="/pt/services/security-camera-installation/">Câmeras de segurança</a></li><li><a href="/pt/services/home-automation/">Automação residencial</a></li><li><a href="/pt/services/ev-charger-installation/">Carregadores e geradores</a></li><li><a href="/pt/services/new-construction-electrician/">Obras novas</a></li><li><a href="/pt/services/commercial-electrician/">Elétrica comercial</a></li><li><a href="/pt/services/handyman-services/">Pequenos reparos (handyman)</a></li></ul>
       </div>
       <div>
-        <h4>Empresa</h4>
+        <h3>Empresa</h3>
         <ul><li><a href="/pt/#who">Para quem trabalhamos</a></li><li><a href="/pt/#process">Como trabalhamos</a></li><li><a href="/pt/service-areas/">Áreas atendidas</a></li><li><a href="/pt/#faq">Dúvidas</a></li><li><a href="/pt/quote.html">Orçamento grátis</a></li></ul>
       </div>
       <div>
-        <h4>Contato</h4>
+        <h3>Contato</h3>
         <a class="big-phone" href="tel:+16892487410">(689) 248-7410</a>
         <ul><li><a href="mailto:vetraservices25@gmail.com">vetraservices25@gmail.com</a></li><li><a href="sms:+16892487410?&amp;body=Ol%C3%A1%2C%20Vetra%21%20Gostaria%20de%20um%20or%C3%A7amento.">Mande um SMS</a></li><li><a href="https://wa.me/16892487410" target="_blank" rel="noopener">WhatsApp</a></li><li>Orlando, FL · Seg a Sáb, 7h às 19h</li></ul>
       </div>
@@ -249,7 +249,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
     <a class="quote" href="/pt/quote.html"><svg><use href="#i-file"/></svg>Orçamento Grátis</a>
 </nav>
 
-<script src="/assets/i18n.js" defer></script>
+<script src="/assets/i18n-runtime.js" defer></script>
 <script src="/assets/main.js" defer></script>
 </body>
 </html>

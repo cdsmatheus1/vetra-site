@@ -90,6 +90,8 @@
     if (!drawer) return;
     drawer.classList.toggle('open', open);
     drawer.setAttribute('aria-hidden', String(!open));
+    drawer.inert = !open;
+    if (open) { var c = document.getElementById('drawerClose'); if (c) c.focus(); } else if (menuBtn && drawer.contains(document.activeElement)) { menuBtn.focus(); }
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
   }

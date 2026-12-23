@@ -21,9 +21,9 @@
   <meta property="og:image" content="https://www.vetraservices.tech/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="../assets/styles.css">
   <script type="application/ld+json">
   {
@@ -125,7 +125,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
 <!-- Header -->
 <header class="header" id="header">
   <div class="container">
-    <a class="brand" href="#top" aria-label="Página inicial da Vetra Services"><img src="../assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
+    <a class="brand" href="#top" aria-label="Página inicial da Vetra Services"><img src="../assets/logo-sm.png" alt="Vetra Services" width="118" height="46"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#services">Serviços</a>
       <a href="#builders">Construtoras e Flippers</a>
@@ -134,7 +134,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
       <a href="#faq">Dúvidas</a>
     </nav>
     <div class="header-cta">
-      <a class="phone-pill" href="tel:+16892487410">
+      <a class="phone-pill" href="tel:+16892487410" aria-label="Ligue (689) 248-7410">
         <span class="ic"><svg><use href="#i-phone"/></svg></span>
         <div><small>Ligue ou mande mensagem</small>(689) 248-7410</div>
       </a>
@@ -144,7 +144,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="drawer-panel" role="dialog" aria-label="Menu">
     <button class="close" id="drawerClose" aria-label="Fechar menu"><svg><use href="#i-x"/></svg></button>
     <nav>
@@ -209,7 +209,6 @@ fbq('init','1680957116949878');fbq('track','PageView');
           <g transform="translate(150 40)" style="color:#d7df21"><use href="#i-mark" width="100" height="100"/></g>
           <text x="200" y="28" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="4" fill="rgba(255,255,255,.55)">ROUGH IN · TRIM OUT · SMART</text>
         </svg>
-        <img class="photo" src="../assets/img/hero.jpg" alt="Eletricista da Vetra trabalhando em uma casa em Orlando" onerror="this.remove()">
       </div>
       <div class="float-card fc-1"><span class="ic" style="background:var(--lime);color:var(--navy)"><svg><use href="#i-bolt"/></svg></span><div><b>Troca de painel</b><span>200A · com licença</span></div></div>
       <div class="float-card fc-2"><span class="ic" style="background:var(--blue-50);color:var(--blue)"><svg><use href="#i-cam"/></svg></span><div><b>CFTV 4K online</b><span>Ao vivo no seu celular</span></div></div>
@@ -304,7 +303,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <h3>Elétrica Comercial</h3>
         <p>Instalação e manutenção para escritórios, lojas e restaurantes.</p>
         <ul><li>Adequação de salas comerciais</li><li>Circuitos dedicados</li><li>Troca para LED</li><li>Contratos de manutenção</li></ul>
-        <a class="more" href="/pt/services/commercial-electrician/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/commercial-electrician/">Ver elétrica comercial <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc featured reveal">
         <span class="tag">Construtoras</span>
@@ -312,14 +311,14 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <h3>Obras Novas e Reformas</h3>
         <p>Da planta à vistoria final, no seu cronograma.</p>
         <ul><li>Infraestrutura e acabamento</li><li>Energia provisória</li><li>Entrada de energia e medidor</li><li>Reformas e ampliações</li></ul>
-        <a class="more" href="/pt/services/new-construction-electrician/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/new-construction-electrician/">Ver obras novas <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="ic"><svg><use href="#i-panel"/></svg></span>
         <h3>Painéis e Aumento de Carga</h3>
         <p>Mais capacidade e segurança para casas modernas.</p>
         <ul><li>Upgrade de 100A para 200A ou mais</li><li>Troca de disjuntores</li><li>Proteção contra surtos para a casa inteira</li><li>Subpainéis</li></ul>
-        <a class="more" href="/pt/services/electrical-panel-upgrade/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/electrical-panel-upgrade/">Ver troca de painel <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="ic"><svg><use href="#i-light"/></svg></span>
@@ -333,7 +332,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <h3>Carregadores e Geradores</h3>
         <p>Carregadores nível 2 e energia de reserva para a temporada de furacões.</p>
         <ul><li>Tesla, ChargePoint e outros</li><li>Intertravamento de gerador</li><li>Chaves de transferência</li><li>Cálculo de carga</li></ul>
-        <a class="more" href="/pt/services/ev-charger-installation/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/ev-charger-installation/">Ver carregadores elétricos <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="tag">Novo</span>
@@ -341,7 +340,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <h3>CFTV e Câmeras de Segurança</h3>
         <p>Sistemas de câmeras 4K que você acompanha ao vivo pelo celular.</p>
         <ul><li>Câmeras IP / PoE</li><li>Gravação em NVR</li><li>Campainhas com vídeo</li><li>Acesso remoto configurado</li></ul>
-        <a class="more" href="/pt/services/security-camera-installation/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/security-camera-installation/">Ver câmeras de segurança <svg><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="tag">Novo</span>
@@ -349,7 +348,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
         <h3>Automação Residencial e Comercial</h3>
         <p>Luzes, cortinas, fechaduras e termostatos em um só aplicativo.</p>
         <ul><li>Interruptores inteligentes e cenas</li><li>Fechaduras inteligentes e controle de acesso</li><li>WiFi e cabeamento de rede</li><li>Assistentes de voz</li></ul>
-        <a class="more" href="/pt/services/home-automation/">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+        <a class="more" href="/pt/services/home-automation/">Ver automação residencial <svg><use href="#i-arrow"/></svg></a>
       </article>
     </div>
     <p class="svc-note reveal"><svg><use href="#i-shield"/></svg>Somos 100% focados em elétrica, baixa tensão e automação. Não trabalhamos com ar condicionado nem climatização (HVAC).</p>
@@ -372,11 +371,11 @@ fbq('init','1680957116949878');fbq('track','PageView');
       <a class="btn btn-blue" href="quote.html?type=builder">Enviar planta para orçamento <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="timeline">
-      <div class="tl-item reveal"><span class="num">01</span><div><h4>Análise da planta e orçamento</h4><p>Envie a planta ou um vídeo do imóvel e receba rapidamente um orçamento detalhado.</p></div></div>
-      <div class="tl-item reveal"><span class="num">02</span><div><h4>Licença e energia provisória</h4><p>Cuidamos da licença e levamos energia para a obra, para as suas equipes trabalharem.</p></div></div>
-      <div class="tl-item reveal"><span class="num">03</span><div><h4>Infraestrutura</h4><p>Fiação, caixas, baixa tensão e cabos das câmeras, tudo pronto para a primeira vistoria.</p></div></div>
-      <div class="tl-item reveal"><span class="num">04</span><div><h4>Acabamento e automação</h4><p>Tomadas, luminárias, painel, CFTV e automação que valorizam o anúncio.</p></div></div>
-      <div class="tl-item reveal"><span class="num">05</span><div><h4>Vistoria final e entrega</h4><p>Vistoria aprovada, painel identificado e obra limpa. Pronto para vender ou morar.</p></div></div>
+      <div class="tl-item reveal"><span class="num">01</span><div><h3>Análise da planta e orçamento</h3><p>Envie a planta ou um vídeo do imóvel e receba rapidamente um orçamento detalhado.</p></div></div>
+      <div class="tl-item reveal"><span class="num">02</span><div><h3>Licença e energia provisória</h3><p>Cuidamos da licença e levamos energia para a obra, para as suas equipes trabalharem.</p></div></div>
+      <div class="tl-item reveal"><span class="num">03</span><div><h3>Infraestrutura</h3><p>Fiação, caixas, baixa tensão e cabos das câmeras, tudo pronto para a primeira vistoria.</p></div></div>
+      <div class="tl-item reveal"><span class="num">04</span><div><h3>Acabamento e automação</h3><p>Tomadas, luminárias, painel, CFTV e automação que valorizam o anúncio.</p></div></div>
+      <div class="tl-item reveal"><span class="num">05</span><div><h3>Vistoria final e entrega</h3><p>Vistoria aprovada, painel identificado e obra limpa. Pronto para vender ou morar.</p></div></div>
     </div>
   </div>
 </section>
@@ -555,19 +554,19 @@ fbq('init','1680957116949878');fbq('track','PageView');
   <div class="container">
     <div class="footer-grid">
       <div>
-        <span class="logo-box"><img src="../assets/logo.png" alt="Vetra Services" width="102" height="40"></span>
+        <span class="logo-box"><img src="../assets/logo-sm.png" alt="Vetra Services" width="102" height="40" loading="lazy"></span>
         <p>Elétrica, CFTV e automação de alto padrão para casas de luxo, construtoras e investidores em Orlando, FL.</p>
       </div>
       <div>
-        <h4>Serviços</h4>
+        <h3>Serviços</h3>
         <ul><li><a href="/pt/services/electrical-panel-upgrade/">Troca de painel</a></li><li><a href="/pt/services/security-camera-installation/">Câmeras de segurança</a></li><li><a href="/pt/services/home-automation/">Automação residencial</a></li><li><a href="/pt/services/ev-charger-installation/">Carregadores e geradores</a></li><li><a href="/pt/services/new-construction-electrician/">Obras novas</a></li><li><a href="/pt/services/commercial-electrician/">Elétrica comercial</a></li><li><a href="/pt/services/handyman-services/">Pequenos reparos (handyman)</a></li></ul>
       </div>
       <div>
-        <h4>Empresa</h4>
+        <h3>Empresa</h3>
         <ul><li><a href="#who">Para quem trabalhamos</a></li><li><a href="#process">Como trabalhamos</a></li><li><a href="/pt/service-areas/">Áreas atendidas</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="quote.html">Orçamento grátis</a></li></ul>
       </div>
       <div>
-        <h4>Contato</h4>
+        <h3>Contato</h3>
         <a class="big-phone" href="tel:+16892487410">(689) 248-7410</a>
         <ul><li><a href="mailto:vetraservices25@gmail.com">vetraservices25@gmail.com</a></li><li><a href="sms:+16892487410?&amp;body=Ol%C3%A1%2C%20Vetra%21%20Gostaria%20de%20um%20or%C3%A7amento.">Mande um SMS</a></li><li><a href="https://wa.me/16892487410" target="_blank" rel="noopener">WhatsApp</a></li><li>Orlando, FL · Seg a Sáb, 7h às 19h</li></ul>
       </div>
@@ -592,7 +591,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
     <a class="quote" href="quote.html"><svg><use href="#i-file"/></svg>Orçamento Grátis</a>
 </nav>
 
-<script src="../assets/i18n.js" defer></script>
+<script src="../assets/i18n-runtime.js" defer></script>
 <script src="../assets/main.js" defer></script>
 </body>
 </html>

@@ -15,9 +15,9 @@
   <meta property="og:locale" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/styles.css">
 <!-- Meta Pixel -->
 <script>
@@ -88,9 +88,9 @@ fbq('init','1680957116949878');fbq('track','PageView');
 
 <header class="header lp-header" id="header">
   <div class="container">
-    <a class="brand" href="./" aria-label="Vetra Services home page"><img src="assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
+    <a class="brand" href="./" aria-label="Vetra Services home page"><img src="assets/logo-sm.png" alt="Vetra Services" width="118" height="46"></a>
     <div class="header-cta">
-      <a class="phone-pill" href="tel:+16892487410">
+      <a class="phone-pill" href="tel:+16892487410" aria-label="Call (689) 248-7410">
         <span class="ic"><svg><use href="#i-phone"/></svg></span>
         <div><small>Prefer to talk?</small>(689) 248-7410</div>
       </a>
@@ -233,7 +233,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
   <a class="quote" href="mailto:vetraservices25@gmail.com"><svg><use href="#i-mail"/></svg>Email</a>
 </nav>
 
-<script src="assets/i18n.js" defer></script>
+<script src="assets/i18n-runtime.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>

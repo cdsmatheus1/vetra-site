@@ -29,6 +29,9 @@ O build gera (não edite esses arquivos à mão):
 | `404.html`, `sitemap.xml` | gerados automaticamente |
 
 Para mudar um texto traduzido, edite `assets/i18n.js` (texto em inglês à esquerda, tradução à direita).
+As páginas carregam `assets/i18n-runtime.js`, uma versão enxuta gerada pelo build só com os textos do formulário; não edite esse arquivo.
+As fontes ficam em `assets/fonts/` (Plus Jakarta Sans e Space Grotesk, licença SIL Open Font License), sem depender do Google Fonts.
+Para usar uma foto real no topo da página inicial, salve-a como `assets/img/hero.jpg` e rode o build.
 Se o build avisar "texts without a translation", acrescente esses textos ao dicionário.
 
 Cada página tem título e descrição próprios, `canonical`, versões de idioma (`hreflang`),

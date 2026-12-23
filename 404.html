@@ -22,9 +22,9 @@
   <meta property="og:image" content="https://www.vetraservices.tech/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/styles.css">
 <!-- Meta Pixel -->
 <script>
@@ -96,7 +96,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
 <!-- Header -->
 <header class="header" id="header">
   <div class="container">
-    <a class="brand" href="/" aria-label="Vetra Services home page"><img src="/assets/logo.png" alt="Vetra Services" width="118" height="46"></a>
+    <a class="brand" href="/" aria-label="Vetra Services home page"><img src="/assets/logo-sm.png" alt="Vetra Services" width="118" height="46"></a>
     <nav class="nav" aria-label="Main">
       <a href="/#services">Services</a>
       <a href="/#builders">Builders &amp; Flippers</a>
@@ -105,7 +105,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
       <a href="/#faq">FAQ</a>
     </nav>
     <div class="header-cta">
-      <a class="phone-pill" href="tel:+16892487410">
+      <a class="phone-pill" href="tel:+16892487410" aria-label="Call (689) 248-7410">
         <span class="ic"><svg><use href="#i-phone"/></svg></span>
         <div><small>Call or text</small>(689) 248-7410</div>
       </a>
@@ -115,7 +115,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="drawer-panel" role="dialog" aria-label="Menu">
     <button class="close" id="drawerClose" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
     <nav>
@@ -149,19 +149,19 @@ fbq('init','1680957116949878');fbq('track','PageView');
   <div class="container">
     <div class="footer-grid">
       <div>
-        <span class="logo-box"><img src="/assets/logo.png" alt="Vetra Services" width="102" height="40"></span>
+        <span class="logo-box"><img src="/assets/logo-sm.png" alt="Vetra Services" width="102" height="40" loading="lazy"></span>
         <p>Premium electrical, CCTV and automation for luxury homes, builders and investors in Orlando, FL.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul><li><a href="/services/electrical-panel-upgrade/">Panel upgrades</a></li><li><a href="/services/security-camera-installation/">Security cameras</a></li><li><a href="/services/home-automation/">Home automation</a></li><li><a href="/services/ev-charger-installation/">EV chargers and generators</a></li><li><a href="/services/new-construction-electrician/">New construction</a></li><li><a href="/services/commercial-electrician/">Commercial electrical</a></li><li><a href="/services/handyman-services/">Handyman services</a></li></ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul><li><a href="/#who">Who we serve</a></li><li><a href="/#process">Our process</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/quote.html">Free estimate</a></li></ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <a class="big-phone" href="tel:+16892487410">(689) 248-7410</a>
         <ul><li><a href="mailto:vetraservices25@gmail.com">vetraservices25@gmail.com</a></li><li><a href="sms:+16892487410?&amp;body=Hi%20Vetra%2C%20I%27d%20like%20an%20estimate.">Text us</a></li><li><a href="https://wa.me/16892487410" target="_blank" rel="noopener">WhatsApp</a></li><li>Orlando, FL · Mon to Sat, 7am to 7pm</li></ul>
       </div>
@@ -186,7 +186,7 @@ fbq('init','1680957116949878');fbq('track','PageView');
   <a class="quote" href="/quote.html"><svg><use href="#i-file"/></svg>Free Estimate</a>
 </nav>
 
-<script src="/assets/i18n.js" defer></script>
+<script src="/assets/i18n-runtime.js" defer></script>
 <script src="/assets/main.js" defer></script>
 </body>
 </html>
