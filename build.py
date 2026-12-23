@@ -23,6 +23,7 @@ LANGS = ["en", "pt", "es"]
 LOCALE = {"en": "en_US", "pt": "pt_BR", "es": "es_US"}
 sys.path.insert(0, str(ROOT / "src"))
 from pages import SERVICES, AREAS  # noqa: E402
+from articles import ARTICLES  # noqa: E402
 
 SPRITE = (ROOT / "src/sprite.svg").read_text()
 
@@ -262,11 +263,13 @@ def switch_for(paths, cur):
     return '<nav class="lang-switch" aria-label="Language">' + "".join(links) + "</nav>"
 
 
-def page_shell(lang, title, desc, paths, body, extra_schema, og_image=f"{SITE}/assets/og-image.jpg"):
+def page_shell(lang, title, desc, paths, body, extra_schema, og_image=f"{SITE}/assets/og-image.jpg", alternates=True, og_type="website"):
     c = CHROME[lang]
     path = paths[lang]
     alts = "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{SITE}{paths[l]}">' for l in LANGS)
     alts += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{paths["en"]}">'
+    if not alternates:  # English-only page: no language versions to declare
+        alts = ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -279,7 +282,7 @@ def page_shell(lang, title, desc, paths, body, extra_schema, og_image=f"{SITE}/a
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{SITE}{path}">
   <meta property="og:locale" content="{LOCALE[lang]}">
-{c['head'].replace(f'{SITE}/assets/og-image.jpg', og_image)}{extra_schema}{c['pixel']}
+{c['head'].replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="{og_type}">').replace(f'{SITE}/assets/og-image.jpg', og_image)}{extra_schema}{c['pixel']}
 </head>
 <body>
 {SPRITE}
@@ -362,6 +365,9 @@ for base in SERVICES:
         related = "".join(
             f'<a href="{L(lang, "/services/" + r + "/")}"><span class="ic">{icon(BY_SLUG[r]["icon"])}</span>{e(svc(lang, r)["name"])}</a>'
             for r in s["related"])
+        if lang == "en":  # guides are in English
+            related += "".join(f'<a href="/blog/{a["slug"]}/"><span class="ic">{icon("i-file")}</span>Guide: {e(a["h1"].split(":")[0])}</a>'
+                               for a in ARTICLES if a["service"] == slug)
         body = f"""<section class="page-hero">
   <div class="container grid">
     <div>
@@ -474,6 +480,119 @@ for lang in LANGS:
         U(lang, "areas_desc", "Vetra Services is an electrician serving Orlando, Windermere, Winter Park, Dr. Phillips, Lake Nona, Kissimmee, Clermont, Lake Mary and nearby Central Florida cities."),
         paths, body, schema))
 
+# ---------------------------------------------------------------- guides (blog, English)
+def read_minutes(a):
+    words = sum(len((x if isinstance(x, str) else " ".join(x)).split()) for _, x in a["body"])
+    return max(2, round(words / 220))
+
+
+def nice_date(d):
+    return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+
+
+def guide_visual(a, cls="hero-photo"):
+    if a.get("image"):
+        st = a["image"]
+        return (f'<div class="{cls}"><picture><source type="image/webp" sizes="(max-width: 900px) 100vw, 560px" '
+                f'srcset="/assets/img/services/{st}-640.webp 640w, /assets/img/services/{st}.webp 1200w">'
+                f'<img src="/assets/img/services/{st}.jpg" alt="{e(a["image_alt"])}" width="1200" height="1020" loading="lazy"></picture></div>')
+    extra = "" if cls == "hero-photo" else " " + cls
+    return f'<div class="hero-art{extra}" aria-hidden="true">{icon(a["icon"])}</div>'
+
+
+def render_blocks(blocks):
+    out = []
+    for kind, val in blocks:
+        if kind == "p":
+            out.append(f"<p>{e(val)}</p>")
+        elif kind == "h2":
+            out.append(f"<h2>{e(val)}</h2>")
+        elif kind in ("ul", "ol"):
+            out.append(f"<{kind}>" + "".join(f"<li>{e(x)}</li>" for x in val) + f"</{kind}>")
+        elif kind == "tip":
+            out.append(f'<aside class="tip">{icon("i-spark")}<p>{e(val)}</p></aside>')
+    return "\n      ".join(out)
+
+
+import datetime  # noqa: E402
+for a in ARTICLES:
+    path = f"/blog/{a['slug']}/"
+    svc_base = BY_SLUG[a["service"]]
+    items = [("Home", "/"), ("Guides", "/blog/"), (a["h1"].split(":")[0], path)]
+    visual = guide_visual(a).replace('loading="lazy"', 'fetchpriority="high"')
+    others = [o for o in ARTICLES if o["slug"] != a["slug"]][:3]
+    more = "".join(f'<a href="/blog/{o["slug"]}/"><span class="ic">{icon("i-file")}</span>{e(o["h1"].split(":")[0])}</a>' for o in others)
+    body = f"""<section class="page-hero">
+  <div class="container grid">
+    <div>
+      {crumbs(items)}
+      <span class="eyebrow">Guide</span>
+      <h1>{e(a['h1'])}</h1>
+      <p class="lead">{e(a['excerpt'])}</p>
+      <p class="post-meta">By Vetra Services · {nice_date(a['date'])} · {read_minutes(a)} min read</p>
+    </div>
+    {visual}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container article-wrap">
+    <article class="prose article-body">
+      {render_blocks(a['body'])}
+    </article>
+    <aside class="article-side">
+      <div class="info-card">
+        <h3>Free written estimate</h3>
+        <p>Licensed and insured electrician in Orlando and Central Florida. Reply within 24 hours.</p>
+        <a class="btn btn-lime btn-block" href="/quote.html?service={svc_base['quote']}">Get a Free Estimate <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-block" href="tel:+16892487410" style="margin-top:10px"><svg><use href="#i-phone"/></svg>(689) 248-7410</a>
+        <p class="note" style="margin-top:14px">Related service: <a href="/services/{svc_base['slug']}/">{e(svc_base['name'])}</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;padding-bottom:clamp(48px,6vw,72px)">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">More guides</span><h2>Keep reading</h2></div>
+    <div class="related reveal">{more}</div>
+  </div>
+</section>
+
+{cta('en', 'Have a project in mind?', '?service=' + svc_base['quote'])}"""
+    img = f"{SITE}/assets/img/services/{a['image']}.jpg" if a.get("image") else f"{SITE}/assets/og-image.jpg"
+    post_ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["description"],
+               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "image": img, "inLanguage": "en",
+               "mainEntityOfPage": SITE + path,
+               "author": {"@type": "Organization", "name": "Vetra Services", "url": SITE + "/"},
+               "publisher": {"@type": "Organization", "name": "Vetra Services", "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo.png"}}}
+    schema = ('<script type="application/ld+json">' + json.dumps(post_ld, ensure_ascii=False) + "</script>\n"
+              + '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n")
+    paths = {"en": path, "pt": "/pt/", "es": "/es/"}
+    write(f"blog/{a['slug']}/index.html", page_shell("en", a["title"], a["description"], paths, body, schema, img, alternates=False, og_type="article"))
+
+items = [("Home", "/"), ("Guides", "/blog/")]
+cards = "".join(f"""<a class="post-card reveal" href="/blog/{a['slug']}/">
+      {guide_visual(a, 'post-img')}
+      <div class="post-txt"><span class="post-meta">{nice_date(a['date'])} · {read_minutes(a)} min read</span>
+      <h2>{e(a['h1'])}</h2><p>{e(a['excerpt'])}</p><span class="more">Read the guide <svg><use href="#i-arrow"/></svg></span></div></a>""" for a in ARTICLES)
+body = f"""<section class="page-hero">
+  <div class="container">
+    {crumbs(items)}
+    <span class="eyebrow">Guides</span>
+    <h1>Electrical guides for Orlando homeowners and builders</h1>
+    <p class="lead">Practical answers from a local electrician: panel upgrades, insurance inspections, EV chargers, generators and house flipping in Central Florida.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container"><div class="post-grid">{cards}</div></div>
+</section>
+{cta('en', 'Prefer to talk to an electrician?', '')}"""
+schema = '<script type="application/ld+json">' + crumbs_schema(items) + "</script>\n"
+write("blog/index.html", page_shell("en", "Electrical Guides for Orlando Homes | Vetra Services",
+      "Guides from a local Orlando electrician: panel upgrades, 4 point inspections, EV chargers, hurricane generators and electrical checklists for house flippers.",
+      {"en": "/blog/", "pt": "/pt/", "es": "/es/"}, body, schema, alternates=False))
+
 # ---------------------------------------------------------------- 404
 body = """<section class="page-hero">
   <div class="container" style="text-align:center;max-width:720px">
@@ -486,7 +605,7 @@ body = """<section class="page-hero">
     </div>
   </div>
 </section>"""
-write("404.html", page_shell("en", "Page not found | Vetra Services", "The page you are looking for does not exist.", {l: L(l, "/") for l in LANGS} | {"en": "/404.html"}, body, "")
+write("404.html", page_shell("en", "Page not found | Vetra Services", "The page you are looking for does not exist.", {l: L(l, "/") for l in LANGS} | {"en": "/404.html"}, body, "", alternates=False)
       .replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1))
 
 # ---------------------------------------------------------------- sitemap
@@ -504,6 +623,9 @@ for rel, pr in [(f"/services/{x['slug']}/", "0.8") for x in SERVICES] + [("/serv
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{L(l, rel)}"/>' for l in LANGS)
         alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{rel}"/>'
         urls.append(f"  <url>\n    <loc>{SITE}{L(lang, rel)}</loc>{alts}\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>")
+for rel, pr in [("/blog/", "0.6")] + [(f"/blog/{a['slug']}/", "0.6") for a in ARTICLES]:
+    lm = max([a.get("updated", a["date"]) for a in ARTICLES]) if rel == "/blog/" else next(a.get("updated", a["date"]) for a in ARTICLES if rel.endswith(a["slug"] + "/"))
+    urls.append(f"  <url>\n    <loc>{SITE}{rel}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
       + "\n".join(urls) + "\n</urlset>\n")
 

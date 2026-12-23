@@ -16,6 +16,7 @@ Site estático (HTML/CSS/JS puro, sem dependências) para a Vetra Services, Orla
 | `ANALISE.md` | Engenharia reversa de mrelectric.com e jcpower.pro |
 
 ## Estrutura e SEO
+Para publicar um guia novo, acrescente um item em `src/articles.py` e rode o build.
 Rode `python3 build.py` depois de qualquer mudança em `src/`, `assets/i18n.js` ou `src/pages.py`.
 O build gera (não edite esses arquivos à mão):
 
@@ -26,6 +27,7 @@ O build gera (não edite esses arquivos à mão):
 | `services/<serviço>/` (7 páginas) | `src/pages.py` (inglês) |
 | `pt/services/...`, `es/services/...`, `pt/service-areas/`, `es/service-areas/` | `src/pages_i18n.py` (português e espanhol) |
 | `service-areas/` | `src/pages.py` (lista `AREAS`) |
+| `blog/` e `blog/<guia>/` (guias em inglês) | `src/articles.py` |
 | `404.html`, `sitemap.xml` | gerados automaticamente |
 
 Para mudar um texto traduzido, edite `assets/i18n.js` (texto em inglês à esquerda, tradução à direita).
